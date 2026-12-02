@@ -7,6 +7,7 @@
   <meta name="description" content="Get help installing the Didi beta, enabling the iPad camera, and setting up both players.">
   <title>Support — Didi</title>
   <link rel="icon" href="/assets/didi-icon.png" type="image/png">
+  <link rel="preload" href="/assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -14,42 +15,83 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="/" aria-label="Didi home"><img src="/assets/didi-logo.png" width="250" height="120" alt=""></a>
-      <nav aria-label="Main navigation">
+      <nav class="resource-nav" aria-label="Main navigation">
         <a href="/">Home</a>
-        <a class="nav-support" href="/support/" aria-current="page">Support</a>
+        <a href="/support/" aria-current="page">Support</a>
+        <a href="/privacy/">Privacy Policy</a>
       </nav>
     </div>
   </header>
-  <main class="shell utility" id="main" tabindex="-1">
-    <div class="utility-intro">
-      <p class="kicker section-kicker">Didi</p>
-      <h1>Support</h1>
-      <p>Get the beta running on your iPad, set up the camera, or get help with player tracking.</p>
+  <main class="resource-page support-page" id="main" tabindex="-1">
+    <section class="resource-hero" aria-labelledby="support-title">
+      <div class="shell resource-hero-inner">
+        <div class="resource-hero-copy">
+          <h1 id="support-title">Support</h1>
+          <p class="resource-lead">Get the Didi beta on your iPad and get both players ready to play.</p>
+          <nav class="resource-jumps" aria-label="On this page">
+            <ul role="list">
+              <li><a href="#install-beta">Install the beta</a></li>
+              <li><a href="#setup-help">Camera and setup</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="resource-visual support-visual" aria-hidden="true">
+          <img src="/assets/setup-mascot.png" width="407" height="520" alt="" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <div class="shell resource-body support-layout">
+      <div class="support-content">
+        <section class="resource-panel install-panel" id="install-beta" tabindex="-1" aria-labelledby="install-title">
+          <h2 id="install-title">Install the Didi beta</h2>
+          <ol class="install-steps">
+            <li>
+              <strong>Get TestFlight</strong>
+              <p>Install Apple TestFlight from the App Store on your iPad.</p>
+            </li>
+            <li>
+              <strong>Open the invitation</strong>
+              <p>Use the link below on that same iPad.</p>
+            </li>
+            <li>
+              <strong>Install Didi</strong>
+              <p>Follow the prompts in TestFlight to join and install Didi.</p>
+            </li>
+          </ol>
+          <a class="button button-primary" href="https://testflight.apple.com/join/Ugvupa2j">Join the TestFlight beta</a>
+        </section>
+
+        <section class="resource-panel faq" id="setup-help" tabindex="-1" aria-labelledby="faq-title">
+          <h2 id="faq-title">Camera and setup</h2>
+          <details>
+            <summary>How do I enable the camera?</summary>
+            <div class="faq-answer">
+              <p>On your iPad, open Settings, go to Privacy &amp; Security, select Camera, and turn on access for Didi. Return to Didi and retry camera setup.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What if Didi has trouble detecting a player?</summary>
+            <div class="faq-answer">
+              <p>Use a well-lit space. Center the iPad between you in landscape and stand side by side so the camera can see you both from head to toe. Stand inside the on-screen boxes and hold still when prompted.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How much room do we need to play?</summary>
+            <div class="faq-answer">
+              <p>Set your iPad on a stable surface and clear enough space for both players to jump, duck, and lean. See <a href="/#how-to-play">how to play</a> for setup instructions.</p>
+            </div>
+          </details>
+        </section>
+      </div>
+
+      <aside class="contact-box" id="contact" tabindex="-1" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact the Didi Team</h2>
+        <p class="contact-note">Email us for help with Didi, feedback, or privacy questions.</p>
+        <p><a class="contact-email" href="mailto:doitdoittogether@gmail.com"><strong>doitdoittogether@gmail.com</strong></a></p>
+      </aside>
     </div>
-    <section class="contact-box" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact the Didi Team</h2>
-      <p><a class="contact-email" href="mailto:doitdoittogether@gmail.com"><strong>doitdoittogether@gmail.com</strong></a></p>
-      <p class="contact-note">Email us for help with Didi, feedback, or privacy questions.</p>
-    </section>
-    <section class="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Frequently asked questions</h2>
-      <details open>
-        <summary>How do I install the Didi beta?</summary>
-        <p>Install Apple TestFlight from the App Store on your iPad. Open the <a href="https://testflight.apple.com/join/Ugvupa2j">Didi beta invitation</a> on that iPad, then follow the prompts in TestFlight to join and install Didi.</p>
-      </details>
-      <details>
-        <summary>How do I enable the camera?</summary>
-        <p>On your iPad, open Settings, go to Privacy &amp; Security, select Camera, and turn on access for Didi. Return to Didi and retry camera setup.</p>
-      </details>
-      <details>
-        <summary>What if Didi has trouble detecting a player?</summary>
-        <p>Use a well-lit space. Center the iPad between you in landscape and stand side by side so the camera can see you both from head to toe. Stand inside the on-screen boxes and hold still when prompted.</p>
-      </details>
-      <details>
-        <summary>What do we need to play together?</summary>
-        <p>You’ll need an iPad with a working camera, a stable surface for it, and enough clear space for both players to jump, duck, and lean. See <a href="/#how-to-play">how to play</a> to get started.</p>
-      </details>
-    </section>
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner">
