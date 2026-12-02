@@ -14,6 +14,7 @@
   <link rel="apple-touch-icon" href="/assets/didi-icon.png">
   <link rel="preload" href="/assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/video-dialog.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,6 +36,8 @@
         <p class="hero-description">Being active is more fun when we play together. Team up with your child for a body-controlled secret agent adventure on iPad.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="https://testflight.apple.com/join/Ugvupa2j">Join the TestFlight beta</a>
+          <a class="watch-link button button-secondary" href="/assets/didi-trailer.mp4" data-clip-title="Didi trailer"
+              data-clip-poster="/assets/didi-trailer-poster.webp" data-clip-description="Two players jump, duck, lean, and reach alongside their on-screen agents.">Watch the trailer</a>
           <a class="text-link" href="#how-to-play">How to play</a>
         </div>
       </div>
@@ -63,7 +66,11 @@
           <h2 id="mission-title">Into the<br> mansion.</h2>
           <p>You and your child are secret agents sent to recover stolen diamonds from a thief’s mansion. Ride hoverboards through its corridors, dodge the security lasers, and work together to open the vaults.</p>
         </div>
-        <img class="mission-scene" src="/assets/mission-mansion.webp" width="1200" height="675" alt="The thief’s mansion at night, with a diamond emblem above the entrance" loading="lazy" decoding="async">
+        <figure class="watch-scene">
+          <img class="mission-scene" src="/assets/mission-mansion.webp" width="1200" height="675" alt="The thief’s mansion at night, with a diamond emblem above the entrance" loading="lazy" decoding="async">
+          <a class="watch-link watch-scene-link" href="/assets/mission-intro.mp4" data-clip-title="The mission begins"
+              data-clip-poster="/assets/mission-mansion.webp" data-clip-description="A thief takes the diamonds. Lemon and Tangerine head to the mansion to get them back.">Watch the story</a>
+        </figure>
       </div>
 
       <section class="shell field-guide" aria-labelledby="movement-title">
@@ -74,7 +81,11 @@
         <div class="field-guide-media">
           <figure class="gameplay-preview">
             <img src="/assets/mission-gameplay.webp" width="1200" height="675" alt="Lemon and Tangerine ride hoverboards toward a laser, a heart, and a diamond. A shared health bar and score sit above the corridor." loading="lazy" decoding="async">
-            <figcaption>Didi gameplay on iPad</figcaption>
+            <figcaption>
+              <span>Didi gameplay on iPad</span>
+              <a class="watch-link watch-inline-link" href="/assets/gameplay-highlights.mp4" data-clip-title="Gameplay highlights"
+              data-clip-poster="/assets/mission-gameplay.webp" data-clip-description="The team clears a laser, opens the final vault, collects diamonds, and sees their final score.">Watch highlights</a>
+            </figcaption>
           </figure>
           <div class="move-demos">
             <figure class="demo">
@@ -160,5 +171,15 @@
       </nav>
     </div>
   </footer>
+  <dialog class="clip-dialog" id="clip-dialog" aria-labelledby="clip-title">
+    <div class="clip-header">
+      <h2 id="clip-title">Watch Didi</h2>
+      <form method="dialog">
+        <button class="clip-close" aria-label="Close video" autofocus>Close</button>
+      </form>
+    </div>
+    <video class="clip-video" controls playsinline preload="none" aria-labelledby="clip-title" aria-describedby="clip-description"></video>
+    <p id="clip-description" class="clip-description"></p>
+  </dialog>
 </body>
 </html>
