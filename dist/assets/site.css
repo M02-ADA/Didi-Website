@@ -778,7 +778,6 @@ html:has(.clip-dialog[open]) { overflow: hidden; }
     background: linear-gradient(112deg, transparent 28%, #ffdca133 46%, #fff0c969 50%, transparent 68%);
     animation: stage-glint 850ms var(--settle) 385ms both;
   }
-  [data-reveal].is-entering { animation: section-arrive 430ms var(--settle); }
   .clip-dialog[open] { animation: frame-arrive 280ms var(--settle) both; }
 
   @keyframes copy-arrive {
@@ -820,13 +819,250 @@ html:has(.clip-dialog[open]) { overflow: hidden; }
     100% { opacity: 0; transform: translateX(80%); }
   }
 
-  @keyframes section-arrive {
-    from { opacity: .64; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
   .button-primary:hover, .button-primary:active { transform: none; }
+}
+
+.vault-artwork {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: clip;
+  border-radius: .84rem;
+}
+
+.vault-duration { display: inline-block; }
+
+.vault-glint {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="copy"].is-entering {
+    animation: mission-copy-settle 460ms var(--settle) backwards;
+  }
+
+  [data-reveal="mansion"] { overflow: clip; }
+
+  [data-reveal="mansion"].is-entering .mission-scene {
+    animation: mansion-lens-in 650ms var(--settle) backwards;
+  }
+
+  [data-reveal="mansion"].is-entering::after {
+    position: absolute;
+    z-index: 1;
+    inset: .38rem;
+    border-radius: .92rem;
+    background: linear-gradient(109deg, transparent 34%, #a89ce82b 47%, #ffecc959 51%, transparent 65%);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    animation: mansion-light-pass 780ms var(--settle) 85ms backwards;
+  }
+
+  [data-reveal="mansion"] .watch-scene-link { z-index: 2; }
+
+  [data-reveal="play-screen"].is-entering img {
+    animation: screen-lens-in 520ms var(--settle) backwards;
+  }
+
+  [data-reveal="move"].is-entering {
+    animation: move-card-settle 440ms var(--settle) var(--move-delay, 0ms) backwards;
+  }
+
+  .move-demos > [data-reveal="move"]:nth-child(2) { --move-delay: 95ms; }
+
+  [data-reveal="feature"] { position: relative; }
+
+  [data-reveal="feature"]:nth-child(2) { --feature-delay: 55ms; }
+  [data-reveal="feature"]:nth-child(3) { --feature-delay: 110ms; }
+  [data-reveal="feature"]:nth-child(4) { --feature-delay: 165ms; }
+
+  [data-reveal="feature"].is-entering {
+    animation: mission-copy-settle 390ms var(--settle) var(--feature-delay, 0ms) backwards;
+  }
+
+  [data-reveal="feature"].is-entering::before {
+    position: absolute;
+    inset: -2px 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, #d65b31, #efac55 75%, transparent);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transform-origin: left;
+    animation: mission-rule-trace 580ms var(--settle) var(--feature-delay, 0ms) backwards;
+  }
+
+  [data-reveal="vault"].is-entering .vault-duration {
+    animation: vault-duration-settle 470ms var(--settle) 225ms backwards;
+  }
+
+  [data-reveal="vault"].is-entering .vault-artwork::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 69%, #fff3c783, #ffde883d 34%, transparent 69%);
+    clip-path: polygon(47% 8%, 54% 8%, 93% 100%, 7% 100%);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transform-origin: 50% 12%;
+    animation: vault-spotlight-pass 825ms var(--settle) backwards;
+  }
+
+  [data-reveal="vault"].is-entering .vault-glint {
+    z-index: 2;
+    top: var(--glint-y, 72%);
+    left: var(--glint-x, 28%);
+    width: clamp(.5rem, 1.55vw, 1.02rem);
+    aspect-ratio: 1;
+    background: #fff6c8;
+    clip-path: polygon(50% 0, 60% 39%, 100% 50%, 60% 61%, 50% 100%, 40% 61%, 0 50%, 40% 39%);
+    animation: vault-glint-flash 465ms var(--settle) var(--glint-delay, 210ms) backwards;
+  }
+
+  .vault-glint:nth-of-type(2) { --glint-x: 52%; --glint-y: 81%; --glint-delay: 340ms; }
+  .vault-glint:nth-of-type(3) { --glint-x: 72%; --glint-y: 68%; --glint-delay: 455ms; }
+
+  [data-reveal="setup-figure"].is-entering img {
+    transform-origin: 50% 82%;
+    animation: mascot-settle 610ms var(--settle) backwards;
+  }
+
+  .steps > [data-reveal="step"]:nth-child(2) { --step-delay: 60ms; }
+  .steps > [data-reveal="step"]:nth-child(3) { --step-delay: 120ms; }
+
+  .steps > [data-reveal="step"].is-entering > div {
+    animation: instruction-settle 395ms var(--settle) var(--step-delay, 0ms) backwards;
+  }
+
+  .steps > [data-reveal="step"].is-entering::before {
+    animation: instruction-count 440ms var(--settle) var(--step-delay, 0ms) backwards;
+  }
+
+  .beta[data-reveal="end"] {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  .beta[data-reveal="end"].is-entering {
+    animation: beta-panel-settle 560ms var(--settle) backwards;
+  }
+
+  .beta[data-reveal="end"].is-entering::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(108deg, transparent 43%, #ac73ce2e 51%, transparent 63%);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    animation: mansion-light-pass 760ms var(--settle) backwards;
+  }
+
+  @keyframes mission-copy-settle {
+    from { opacity: .76; transform: translateY(9px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes mansion-lens-in {
+    from { opacity: .75; transform: scale(.977); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes mansion-light-pass {
+    0% { opacity: 0; transform: translateX(-54%); }
+    32% { opacity: .75; }
+    100% { opacity: 0; transform: translateX(54%); }
+  }
+
+  @keyframes screen-lens-in {
+    from { opacity: .74; transform: translateY(9px) scale(.982); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes move-card-settle {
+    from { opacity: .78; transform: translateY(12px) scale(.984); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes mission-rule-trace {
+    0% { opacity: 0; transform: scaleX(.025); }
+    32% { opacity: .86; }
+    100% { opacity: 0; transform: scaleX(1); }
+  }
+
+  @keyframes vault-duration-settle {
+    0% { transform: translateY(2px) scale(.96); }
+    63% { transform: translateY(-2px) scale(1.075); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  @keyframes vault-spotlight-pass {
+    0% { opacity: 0; transform: rotate(-16deg); }
+    37% { opacity: .75; }
+    100% { opacity: 0; transform: rotate(13deg); }
+  }
+
+  @keyframes vault-glint-flash {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(.24); }
+    40% { opacity: .94; transform: translate(-50%, -50%) scale(1.14); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(.48); }
+  }
+
+  @keyframes mascot-settle {
+    0% { opacity: .74; transform: translateY(12px) rotate(3deg) scale(.965); }
+    72% { opacity: 1; transform: translateY(-2px) rotate(-1.5deg) scale(1.015); }
+    100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+  }
+
+  @keyframes instruction-settle {
+    from { opacity: .78; transform: translateX(8px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes instruction-count {
+    0% { transform: scale(.88); }
+    62% { transform: scale(1.09); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes beta-panel-settle {
+    from { opacity: .86; transform: translateY(11px) scale(.986); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}
+
+.reading-progress { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reading-progress {
+    position: absolute;
+    inset: auto 0 0;
+    display: block;
+    height: 2px;
+    pointer-events: none;
+  }
+
+  .reading-progress > span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--orange), var(--sun));
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .watch-link::before { transition: transform 180ms var(--settle); }
+  .watch-link:focus-visible::before { transform: translateX(.13rem); }
+
+  @media (hover: hover) {
+    .watch-link:hover::before { transform: translateX(.13rem); }
+  }
 }

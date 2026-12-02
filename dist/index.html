@@ -12,9 +12,9 @@
   <link rel="icon" href="/assets/didi-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/didi-icon.png">
   <link rel="preload" href="/assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v=scroll">
   <script src="/assets/video-dialog.js" defer></script>
-  <script src="/assets/site-motion.js" defer></script>
+  <script src="/assets/site-motion.js?v=scroll" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,6 +27,7 @@
         <a class="nav-support" href="/support/">Support</a>
       </nav>
     </div>
+    <div class="reading-progress" aria-hidden="true"><span data-scroll-progress></span></div>
   </header>
   <main id="main" tabindex="-1">
     <section class="hero-stage" aria-labelledby="hero-title">
@@ -64,12 +65,12 @@
 
     <section class="mission" id="mission" aria-labelledby="mission-title">
       <div class="shell mission-inner">
-        <div class="mission-copy" data-reveal>
+        <div class="mission-copy" data-reveal="copy">
           <p class="kicker section-kicker">Your mission</p>
           <h2 id="mission-title">Into the<br> mansion.</h2>
           <p>You and your child are secret agents sent to recover stolen diamonds from a thief’s mansion. Ride hoverboards through its corridors, dodge the security lasers, and work together to open the vaults.</p>
         </div>
-        <figure class="watch-scene" data-reveal>
+        <figure class="watch-scene" data-reveal="mansion">
           <img class="mission-scene" src="/assets/mission-mansion.webp" width="1200" height="675" alt="The thief’s mansion at night, with a diamond emblem above the entrance" loading="lazy" decoding="async">
           <a class="watch-link watch-scene-link" href="/assets/mission-intro.mp4" data-clip-title="The mission begins"
               data-clip-poster="/assets/mission-mansion.webp" data-clip-description="A thief takes the diamonds. Lemon and Tangerine head to the mansion to get them back.">Watch the story</a>
@@ -77,12 +78,12 @@
       </div>
 
       <section class="shell field-guide" aria-labelledby="movement-title">
-        <div class="field-guide-copy" data-reveal>
+        <div class="field-guide-copy" data-reveal="copy">
           <h3 id="movement-title">Your body is the controller.</h3>
           <p>The iPad camera follows both players in real time. Each agent mirrors their player’s movements, so you can steer by leaning, jump over low lasers, and duck under high ones.</p>
         </div>
-        <div class="field-guide-media" data-reveal>
-          <figure class="gameplay-preview">
+        <div class="field-guide-media">
+          <figure class="gameplay-preview" data-reveal="play-screen">
             <img src="/assets/mission-gameplay.webp" width="1200" height="675" alt="Lemon and Tangerine ride hoverboards toward a laser, a heart, and a diamond. A shared health bar and score sit above the corridor." loading="lazy" decoding="async">
             <figcaption>
               <span>Didi gameplay on iPad</span>
@@ -91,14 +92,14 @@
             </figcaption>
           </figure>
           <div class="move-demos">
-            <figure class="demo">
+            <figure class="demo" data-reveal="move">
               <video controls playsinline preload="none" width="1210" height="834" poster="/assets/jump-duck-poster.png" aria-label="Jump and duck demonstration" aria-describedby="jump-description">
                 <source src="/assets/jump-and-duck.mp4" type="video/mp4">
                 <p><a href="/assets/jump-and-duck.mp4">Open the jump and duck video</a></p>
               </video>
               <figcaption id="jump-description"><strong>Jump &amp; duck</strong><span>Jump over low lasers and duck under high ones.</span></figcaption>
             </figure>
-            <figure class="demo">
+            <figure class="demo" data-reveal="move">
               <video controls playsinline preload="none" width="1210" height="834" poster="/assets/lean-poster.png" aria-label="Lean demonstration" aria-describedby="lean-description">
                 <source src="/assets/lean.mp4" type="video/mp4">
                 <p><a href="/assets/lean.mp4">Open the lean video</a></p>
@@ -108,20 +109,20 @@
           </div>
         </div>
       </section>
-      <dl class="shell mission-details" data-reveal>
-        <div>
+      <dl class="shell mission-details">
+        <div data-reveal="feature">
           <dt>Five stages</dt>
           <dd>Duck, jump, and lean past increasingly challenging lasers. Collect diamonds along the way.</dd>
         </div>
-        <div>
+        <div data-reveal="feature">
           <dt>Timed security vaults</dt>
           <dd>Each player must press their own security button before time runs out to unlock the vault and advance.</dd>
         </div>
-        <div>
+        <div data-reveal="feature">
           <dt>Shared health and points</dt>
           <dd>Hits cost shared health. Pick up hearts to restore it. Clear lasers and collect diamonds to earn team points.</dd>
         </div>
-        <div>
+        <div data-reveal="feature">
           <dt>Feedback and results</dt>
           <dd>Music, sound effects, animations, and on-screen cues respond as you play. See the team’s final score and mission outcome at the end of the round.</dd>
         </div>
@@ -129,32 +130,41 @@
     </section>
 
     <section class="shell" aria-labelledby="diamond-time-title">
-      <div class="diamond-time" data-reveal>
+      <div class="diamond-time" data-reveal="vault">
         <div>
           <h2 id="diamond-time-title">Diamond Time</h2>
-          <p>Open the final vault and you’ll have <strong>20 seconds</strong> to collect as many diamonds as you can. Move your hands to guide your paws and grab diamonds together.</p>
+          <p>Open the final vault and you’ll have <strong class="vault-duration">20 seconds</strong> to collect as many diamonds as you can. Move your hands to guide your paws and grab diamonds together.</p>
         </div>
-        <img class="diamond-time-art" src="/assets/mission-vault.webp" width="1000" height="690" alt="Blue diamonds under a spotlight inside the final vault" loading="lazy" decoding="async">
+        <div class="vault-artwork">
+          <img class="diamond-time-art" src="/assets/mission-vault.webp" width="1000" height="690" alt="Blue diamonds under a spotlight inside the final vault" loading="lazy" decoding="async">
+          <div class="vault-glints" aria-hidden="true">
+            <span class="vault-glint"></span>
+            <span class="vault-glint"></span>
+            <span class="vault-glint"></span>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="setup shell" id="how-to-play" aria-labelledby="setup-title">
-      <div class="setup-art" data-reveal>
+      <div class="setup-art" data-reveal="setup-figure">
         <img src="/assets/setup-mascot.png" width="407" height="520" alt="" loading="lazy">
       </div>
-      <div class="setup-copy" data-reveal>
-        <p class="kicker section-kicker">How to Play</p>
-        <h2 id="setup-title">Clear some space.<br> Start the mission.</h2>
+      <div class="setup-copy">
+        <div data-reveal="copy">
+          <p class="kicker section-kicker">How to Play</p>
+          <h2 id="setup-title">Clear some space.<br> Start the mission.</h2>
+        </div>
         <ol class="steps">
-          <li><div><h3>Set up your iPad</h3><p>Place your iPad sideways on a stable surface. Leave enough room for both players to stand side by side and move freely.</p></div></li>
-          <li><div><h3>Allow camera access</h3><p>Allow camera access, step back until the camera can see you both from head to toe, and follow the on-screen calibration.</p></div></li>
-          <li><div><h3>Enter the mansion</h3><p>Watch for on-screen cues and time your movements together to slip past the lasers and recover the diamonds.</p></div></li>
+          <li data-reveal="step"><div><h3>Set up your iPad</h3><p>Place your iPad sideways on a stable surface. Leave enough room for both players to stand side by side and move freely.</p></div></li>
+          <li data-reveal="step"><div><h3>Allow camera access</h3><p>Allow camera access, step back until the camera can see you both from head to toe, and follow the on-screen calibration.</p></div></li>
+          <li data-reveal="step"><div><h3>Enter the mansion</h3><p>Watch for on-screen cues and time your movements together to slip past the lasers and recover the diamonds.</p></div></li>
         </ol>
         <a class="text-link" href="/support/">Get setup help</a>
       </div>
     </section>
 
-    <section class="technology shell" aria-labelledby="technology-title">
+    <section class="technology shell" aria-labelledby="technology-title" data-reveal="copy">
       <h2 id="technology-title">Built for iPad</h2>
       <dl>
         <div><dt>Swift</dt><dd>App development and game logic.</dd></div>
@@ -165,7 +175,7 @@
       </dl>
     </section>
 
-    <section class="shell beta" aria-labelledby="beta-title" data-reveal>
+    <section class="shell beta" aria-labelledby="beta-title" data-reveal="end">
       <div>
         <h2 id="beta-title">Try Didi on iPad</h2>
         <p>Open the TestFlight invitation on your iPad to install the beta.</p>
