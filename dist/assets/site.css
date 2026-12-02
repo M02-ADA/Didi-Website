@@ -195,6 +195,64 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 .text-link, .policy a, .faq a { color: var(--rust); font-weight: 750; text-underline-offset: .25em; }
 .text-link { display: inline-flex; align-items: center; min-height: 44px; }
 
+.mission-details, .technology dl {
+  display: grid;
+  gap: 1.5rem clamp(1rem, 3vw, 2.25rem);
+  margin-block: 0;
+}
+
+.mission-details {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid #5d4b74;
+}
+
+.mission-details dt, .technology dt {
+  margin-bottom: .35rem;
+  font: 800 1.15rem/1.2 var(--display);
+}
+
+.mission-details dd, .technology dd { margin: 0; }
+.mission-details dd { color: #e6cfe1; }
+
+.diamond-time {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr);
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  padding: clamp(1.4rem, 4vw, 3.5rem);
+  border: 2px solid var(--night);
+  border-radius: 1.35rem;
+  background: var(--sun);
+  box-shadow: 0 .35rem 0 var(--night);
+}
+
+.diamond-time h2 { font-size: clamp(2.65rem, 6vw, 5.25rem); }
+.diamond-time p { max-width: 51ch; margin-top: .85rem; }
+.diamond-time-art {
+  display: grid;
+  min-height: 9.5rem;
+  place-items: center;
+  border-radius: .75rem;
+  background: radial-gradient(ellipse, #634181, var(--night) 78%);
+}
+.diamond-time-art img { width: min(78%, 7.8rem); filter: drop-shadow(0 0 14px #ffd66991); }
+
+.technology {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.technology h2 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+}
+
+.technology dl { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.technology dd { color: var(--quiet); }
+
 .site-footer { color: var(--cream); background: var(--night); border-top: 1px solid #5d4b74; }
 .footer-inner { min-height: 5.8rem; }
 
@@ -232,6 +290,7 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 @media (max-width: 52.99rem) {
   .shell, .utility { width: min(100% - 3rem, 40rem); }
   .hero, .mission-inner, .setup { grid-template-columns: 1fr; }
+  .mission-details, .technology dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { gap: 2rem; padding-block: 2.75rem 3.25rem; }
   .hero h1 { font-size: clamp(3.45rem, 10.5vw, 6.35rem); }
   .hero-art figcaption { font-size: clamp(1.7rem, 7vw, 3.8rem); }
@@ -250,6 +309,7 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
   .hero-kicker { margin-bottom: .9rem; }
   .hero-description { margin-block: 1rem 1.25rem; }
   .hero-art { border-radius: 1.15rem; }
+  .mission-details, .diamond-time { grid-template-columns: 1fr; }
   .action-inner { min-height: 3.25rem; gap: .35rem; }
   .action-inner span { letter-spacing: .045em; }
 }

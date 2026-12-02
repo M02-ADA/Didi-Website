@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff1db">
-  <meta name="description" content="Didi is a motion-controlled co-op game for iPad. Grab a friend, jump over lasers, and dodge your way through Laser Heist.">
+  <meta name="description" content="Didi is a body-controlled co-op iPad game for parents and children. Become secret agents and recover stolen diamonds together.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Didi — Move together. Dodge together.">
-  <meta property="og:description" content="Grab a friend and take on Laser Heist using your body as the controller.">
+  <meta property="og:title" content="Didi — Do It, Do It Together">
+  <meta property="og:description" content="Team up with your child in Didi, a body-controlled co-op iPad game. Recover stolen diamonds from a thief’s mansion.">
   <meta property="og:url" content="https://play-didi.jevonivanderkangsuda.chatgpt.site/">
-  <title>Didi — Move together. Dodge together.</title>
+  <title>Didi — Do It, Do It Together</title>
   <link rel="icon" href="/assets/didi-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/didi-icon.png">
   <link rel="preload" href="/assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,8 +31,8 @@
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="kicker hero-kicker"><span class="platform-icon" aria-hidden="true"></span> Co-op game for iPad</p>
-        <h1 id="hero-title">Move together.<br><span>Dodge together.</span></h1>
-        <p class="hero-description">Grab a friend and take on Laser Heist. Jump, duck, and lean your way through a corridor of lasers.</p>
+        <h1 id="hero-title">Do It,<br> <span>Do It Together</span></h1>
+        <p class="hero-description">Being active is more fun when we play together. Didi is a body-controlled game for parents and children to play as a team.</p>
         <a class="button button-primary" href="#how-to-play">See how to play</a>
       </div>
       <figure class="hero-art" aria-label="Laser Heist artwork with Didi’s yellow and orange mascots">
@@ -63,8 +63,8 @@
       <div class="shell mission-inner">
         <div class="mission-copy">
           <p class="kicker section-kicker">Laser Heist</p>
-          <h2 id="mission-title">One mission.<br>Two players.</h2>
-          <p>The iPad camera tracks your movements and brings your characters to life. Dodge lasers, collect diamonds to boost your team score, and press both buttons to open the vault.</p>
+          <h2 id="mission-title">Into the<br> mansion.</h2>
+          <p>You and your child become secret agents on a mission to recover stolen diamonds from a thief’s mansion. The iPad camera tracks your body movements in real time so you can control your agents without a controller.</p>
         </div>
         <div class="move-demos">
           <figure class="demo">
@@ -83,6 +83,36 @@
           </figure>
         </div>
       </div>
+      <dl class="shell mission-details">
+        <div>
+          <dt>Five stages</dt>
+          <dd>Duck, jump, and lean past increasingly challenging lasers. Collect diamonds along the way.</dd>
+        </div>
+        <div>
+          <dt>Timed security vaults</dt>
+          <dd>Each player must press their own security button before time runs out to unlock the vault and advance.</dd>
+        </div>
+        <div>
+          <dt>Shared health and points</dt>
+          <dd>Share one health bar and earn team points by clearing lasers and collecting diamonds.</dd>
+        </div>
+        <div>
+          <dt>Feedback and results</dt>
+          <dd>Music, sound effects, animations, and on-screen cues respond as you play. See the team’s final score and mission outcome at the end of the round.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="shell" aria-labelledby="diamond-time-title">
+      <div class="diamond-time">
+        <div>
+          <h2 id="diamond-time-title">Diamond Time</h2>
+          <p>Open the final vault and you’ll have <strong>20 seconds</strong> to collect as many diamonds as you can. Move your hands to guide your paws and grab diamonds together.</p>
+        </div>
+        <div class="diamond-time-art" aria-hidden="true">
+          <img src="/assets/diamond.png" width="125" height="60" alt="" loading="lazy">
+        </div>
+      </div>
     </section>
 
     <section class="setup shell" id="how-to-play" aria-labelledby="setup-title">
@@ -95,10 +125,21 @@
         <ol class="steps">
           <li><div><h3>Set up your iPad</h3><p>Place your iPad on a stable surface and leave enough room for both players to move freely.</p></div></li>
           <li><div><h3>Allow camera access</h3><p>Grant camera access, stand side by side, and follow the on-screen setup until Didi detects both players.</p></div></li>
-          <li><div><h3>Enter Laser Heist</h3><p>Watch the on-screen cues and time your movements together to get past the lasers and open the vault.</p></div></li>
+          <li><div><h3>Enter the mansion</h3><p>Watch for on-screen cues and time your movements together to slip past the lasers and recover the diamonds.</p></div></li>
         </ol>
         <a class="text-link" href="/support/">Get setup help</a>
       </div>
+    </section>
+
+    <section class="technology shell" aria-labelledby="technology-title">
+      <h2 id="technology-title">Built for iPad</h2>
+      <dl>
+        <div><dt>Swift</dt><dd>App development and game logic.</dd></div>
+        <div><dt>SwiftUI</dt><dd>Menus, player setup, gameplay overlays, and results.</dd></div>
+        <div><dt>Vision</dt><dd>Body pose detection and tracking from camera frames.</dd></div>
+        <div><dt>AVFoundation</dt><dd>Camera input, music, and sound effects.</dd></div>
+        <div><dt>RealityKit</dt><dd>The 3D mansion, lasers, agents, diamonds, and vaults.</dd></div>
+      </dl>
     </section>
   </main>
   <footer class="site-footer">
