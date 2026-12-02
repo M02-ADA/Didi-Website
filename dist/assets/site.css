@@ -65,6 +65,7 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 .platform-icon { width: .77rem; height: 1rem; border: 2px solid currentColor; border-radius: 3px; display: inline-grid; place-items: end center; padding-bottom: 1px; }
 .platform-icon::before { content: ""; border-bottom: 1px solid; width: 3px; }
 .hero h1 { font-size: clamp(3.15rem, 5.2vw, 4.75rem); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.25rem; }
 .hero h1 span { color: var(--rust); }
 .hero-description { max-width: 33ch; color: var(--quiet); margin-block: 1.45rem 1.65rem; font-size: clamp(1rem, 1.5vw, 1.19rem); }
 .button {
@@ -148,13 +149,43 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 
 .hero-art figcaption strong { color: var(--sun); }
 
-.action-band { color: var(--night); background: var(--sun); border-block: 2px solid var(--night); }
-.action-inner { min-height: 3.9rem; display: flex; justify-content: space-evenly; align-items: center; gap: .6rem; }
-.action-inner span { font: 800 clamp(.74rem, 1.9vw, 1.08rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: .11em; text-align: center; }
-.action-inner i { width: .5rem; height: .5rem; flex: 0 0 .5rem; background: var(--rust); transform: rotate(45deg); }
+.mission {
+  padding-block: clamp(3.25rem, 7vw, 6rem);
+  border-top: 2px solid var(--sun);
+  color: var(--cream);
+  background: var(--night);
+}
 
-.mission { padding-block: clamp(3.5rem, 7vw, 6.25rem); color: var(--cream); background: var(--night); }
-.mission-inner { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); align-items: center; gap: clamp(2rem, 5vw, 4.8rem); }
+.mission-inner { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); align-items: center; gap: clamp(1.5rem, 5vw, 4.5rem); }
+.mission-scene, .gameplay-preview img {
+  width: 100%;
+  border-radius: .8rem;
+  outline: 1px solid oklch(1 0 0 / .1);
+  outline-offset: -1px;
+}
+
+.field-guide {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  border-top: 1px solid #5d4b74;
+  padding-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.field-guide-copy h3 {
+  font-size: clamp(1.75rem, 3.4vw, 2.85rem);
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+.field-guide-copy p { max-width: 64ch; margin-top: .7rem; color: #e6cfe1; }
+.field-guide-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+.gameplay-preview figcaption { padding-top: .6rem; color: #e6cfe1; }
+
 .section-kicker { margin-bottom: .85rem; color: var(--rust); }
 .mission .section-kicker { color: var(--sun); }
 .mission h2, .setup h2 { font-size: clamp(3.05rem, 5vw, 5.35rem); }
@@ -232,13 +263,11 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 .diamond-time h2 { font-size: clamp(2.65rem, 6vw, 5.25rem); }
 .diamond-time p { max-width: 51ch; margin-top: .85rem; }
 .diamond-time-art {
-  display: grid;
-  min-height: 9.5rem;
-  place-items: center;
+  width: 100%;
   border-radius: .75rem;
-  background: radial-gradient(ellipse, #634181, var(--night) 78%);
+  outline: 1px solid oklch(0 0 0 / .1);
+  outline-offset: -1px;
 }
-.diamond-time-art img { width: min(78%, 7.8rem); filter: drop-shadow(0 0 14px #ffd66991); }
 
 .technology {
   border-top: 1px solid var(--line);
@@ -289,7 +318,7 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 
 @media (max-width: 52.99rem) {
   .shell, .utility { width: min(100% - 3rem, 40rem); }
-  .hero, .mission-inner, .setup { grid-template-columns: 1fr; }
+  .hero, .mission-inner, .field-guide-media, .setup { grid-template-columns: 1fr; }
   .mission-details, .technology dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { gap: 2rem; padding-block: 2.75rem 3.25rem; }
   .hero h1 { font-size: clamp(3.45rem, 10.5vw, 6.35rem); }
@@ -310,8 +339,6 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
   .hero-description { margin-block: 1rem 1.25rem; }
   .hero-art { border-radius: 1.15rem; }
   .mission-details, .diamond-time { grid-template-columns: 1fr; }
-  .action-inner { min-height: 3.25rem; gap: .35rem; }
-  .action-inner span { letter-spacing: .045em; }
 }
 
 @media (max-width: 24rem) {
