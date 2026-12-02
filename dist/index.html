@@ -12,9 +12,10 @@
   <link rel="icon" href="/assets/didi-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/didi-icon.png">
   <link rel="preload" href="/assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=scroll">
+  <link rel="stylesheet" href="/assets/site.css?v=journey-2">
   <script src="/assets/video-dialog.js" defer></script>
   <script src="/assets/site-motion.js?v=scroll" defer></script>
+  <script src="/assets/journey-motion.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -22,7 +23,7 @@
     <div class="shell header-inner">
       <a class="brand" href="/" aria-label="Didi home"><img src="/assets/didi-logo.png" width="250" height="120" alt="" decoding="async"></a>
       <nav aria-label="Main navigation">
-        <a href="#mission">Mission</a>
+        <a href="#mission-preview">Mission</a>
         <a href="#how-to-play">How to play</a>
         <a class="nav-support" href="/support/">Support</a>
       </nav>
@@ -42,6 +43,7 @@
                 data-clip-poster="/assets/didi-trailer-poster.webp" data-clip-description="Two players jump, duck, lean, and reach alongside their on-screen agents.">Watch the trailer</a>
           </div>
           <p class="hero-note">Two players. One iPad.</p>
+          <a class="hero-scroll-link" href="#mission-preview">Explore the mission</a>
         </div>
         <figure class="hero-art" aria-label="Didi’s yellow and orange secret agents">
           <div class="art-frame" aria-hidden="true">
@@ -60,6 +62,66 @@
           </div>
           <figcaption>SECRET <strong>AGENTS</strong></figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="mission-journey" id="mission-preview" data-journey aria-labelledby="journey-title">
+      <div class="shell journey-intro">
+        <div>
+          <p class="kicker section-kicker">Mission preview</p>
+          <h2 id="journey-title">Follow the diamonds.</h2>
+          <p>Scroll from the mansion gates to the final vault with Lemon and Tangerine.</p>
+        </div>
+        <a class="journey-skip" href="#mission">Skip to game details</a>
+      </div>
+      <div class="shell journey-track">
+        <div class="journey-frame">
+          <div class="journey-stage">
+            <div class="journey-layer journey-layer--mansion">
+              <img src="/assets/mission-mansion.webp" width="1200" height="675" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="journey-layer journey-layer--corridor">
+              <img src="/assets/mission-corridor.webp" width="1200" height="827" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="journey-layer journey-layer--vault">
+              <img src="/assets/mission-vault.webp" width="1000" height="690" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="journey-atmosphere"></div>
+            <div class="journey-lasers"><span></span><span></span><span></span></div>
+            <div class="journey-vault-glints"><span></span><span></span><span></span></div>
+            <div class="journey-vignette"></div>
+            <nav class="journey-hud" aria-label="Mission chapters">
+              <a href="#journey-mansion" data-journey-marker="mansion">Mansion</a>
+              <a href="#journey-corridor" data-journey-marker="corridor">Corridor</a>
+              <a href="#journey-vault" data-journey-marker="vault">Vault</a>
+              <div class="journey-meter" aria-hidden="true"><span></span></div>
+            </nav>
+          </div>
+        </div>
+        <ol class="journey-chapters" role="list">
+          <li class="journey-chapter" id="journey-mansion" tabindex="-1" data-journey-chapter="mansion" data-reveal="journey-card">
+            <img class="journey-chapter-art" src="/assets/mission-mansion.webp" width="1200" height="675" alt="A mansion lit at night, with a diamond emblem above the door" loading="lazy" decoding="async">
+            <div class="journey-chapter-copy">
+              <h3>Find the hideout.</h3>
+              <p>The thief took the diamonds. Lemon and Tangerine tracked them to the mansion.</p>
+            </div>
+          </li>
+          <li class="journey-chapter" id="journey-corridor" tabindex="-1" data-journey-chapter="corridor" data-reveal="journey-card">
+            <img class="journey-chapter-art" src="/assets/mission-corridor.webp" width="1200" height="827" alt="A purple security corridor lined with diamond emblems" loading="lazy" decoding="async">
+            <div class="journey-chapter-copy">
+              <h3>Dodge the lasers.</h3>
+              <p>Jump, duck, and lean with your partner to make it through the security corridor.</p>
+            </div>
+          </li>
+          <li class="journey-chapter" id="journey-vault" tabindex="-1" data-journey-chapter="vault" data-reveal="journey-card">
+            <img class="journey-chapter-art" src="/assets/mission-vault.webp" width="1000" height="690" alt="Blue diamonds under a spotlight inside the vault" loading="lazy" decoding="async">
+            <div class="journey-chapter-copy">
+              <h3>Get the diamonds back.</h3>
+              <p>Open the final vault together. Then use your hands to grab as many diamonds as you can in 20 seconds.</p>
+              <a class="journey-next" href="#movement-title">See the moves</a>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
